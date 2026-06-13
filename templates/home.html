@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Document Processing System</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+
+background-image: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+.container{
+text-align:center;
+color:white;
+}
+
+h1{
+font-size:45px;
+margin-bottom:10px;
+}
+
+p{
+font-size:18px;
+margin-bottom:30px;
+}
+
+.card{
+background:white;
+color:#333;
+padding:40px;
+border-radius:12px;
+width:600px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.features{
+text-align:left;
+margin-top:20px;
+}
+
+.features li{
+margin-bottom:8px;
+}
+
+button{
+margin-top:25px;
+padding:12px 30px;
+font-size:18px;
+background:#667eea;
+border:none;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#5a67d8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>Document Processing System</h1>
+
+<p>
+An intelligent system that performs <b>Document Classification</b> and 
+<b>Document Clustering</b> using Machine Learning algorithms.
+</p>
+
+<h3>Features</h3>
+
+<ul class="features">
+
+<li>Upload document dataset (ZIP)</li>
+<li>Automatic text extraction</li>
+<li>Clustering using <b>KMeans</b> and <b>DBSCAN</b></li>
+<li>Classification using <b>SVM, Decision Tree, Random Forest, Naive Bayes</b></li>
+<li>Graphical visualization of results</li>
+
+</ul>
+
+<form action="/upload/">
+
+<button type="submit">Start Processing</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

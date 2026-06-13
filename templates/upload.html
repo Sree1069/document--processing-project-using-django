@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Document Processing System</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+
+background-image: url("https://images.unsplash.com/photo-1677442136019-21780ecad995");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+background:white;
+padding:40px;
+width:420px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+label{
+font-weight:bold;
+}
+
+input[type=file],select{
+width:100%;
+padding:10px;
+margin-top:8px;
+margin-bottom:20px;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#667eea;
+border:none;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#5a67d8;
+}
+
+</style>
+
+<script>
+
+function changeAlgorithm(){
+
+var type=document.getElementById("type").value
+var algo=document.getElementById("algorithm")
+
+algo.innerHTML=""
+
+if(type=="clustering"){
+
+algo.innerHTML+=`<option value="kmeans">KMeans</option>`
+algo.innerHTML+=`<option value="dbscan">DBSCAN</option>`
+
+}
+
+if(type=="classification"){
+
+algo.innerHTML+=`<option value="svm">SVM</option>`
+algo.innerHTML+=`<option value="dt">Decision Tree</option>`
+algo.innerHTML+=`<option value="rf">Random Forest</option>`
+algo.innerHTML+=`<option value="nb">Naive Bayes</option>`
+
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Document Processing System</h2>
+
+<form method="POST" action="/run/" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<label>Upload ZIP Dataset</label>
+<input type="file" name="zipfile" required>
+
+<label>Select Processing Type</label>
+
+<select name="type" id="type" onchange="changeAlgorithm()" required>
+
+<option value="">Select Type</option>
+<option value="clustering">Clustering</option>
+<option value="classification">Classification</option>
+
+</select>
+
+<label>Select Algorithm</label>
+
+<select name="algorithm" id="algorithm" required>
+
+<option value="">Select Algorithm</option>
+
+</select>
+
+<button type="submit">Run</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

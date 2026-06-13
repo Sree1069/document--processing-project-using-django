@@ -1,0 +1,4 @@
+Document 1
+
+Data mining techniques discover patterns in large datasets.
+This document is used for clustering experiments.

@@ -1,0 +1,4 @@
+Document 7
+
+Neural networks can identify complex relationships in data.
+This document is used for clustering experiments.

@@ -1,0 +1,26 @@
+<form method="POST" action="/run/" enctype="multipart/form-data">
+{% csrf_token %}
+
+<label>Upload Dataset ZIP</label>
+<input type="file" name="zipfile" required>
+
+<br><br>
+
+<label>Select Type</label>
+<select name="type" id="type" onchange="changeAlgorithm()">
+<option value="classification">Classification</option>
+<option value="clustering">Clustering</option>
+</select>
+
+<br><br>
+
+<label>Select Algorithm</label>
+<select name="algorithm" id="algorithm">
+<option value="svm">SVM</option>
+</select>
+
+<br><br>
+
+<button type="submit">Run</button>
+
+</form>

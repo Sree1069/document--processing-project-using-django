@@ -1,0 +1,4 @@
+Document 25
+
+Natural language processing analyzes text data.
+This document is used for clustering experiments.

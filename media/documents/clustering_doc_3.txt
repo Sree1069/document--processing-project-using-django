@@ -1,0 +1,4 @@
+Document 3
+
+Customer behavior analysis helps companies understand users.
+This document is used for clustering experiments.

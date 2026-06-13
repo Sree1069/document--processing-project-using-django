@@ -1,0 +1,4 @@
+Document 19
+
+Image processing extracts features from digital images.
+This document is used for clustering experiments.

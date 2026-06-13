@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Processing Result</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+
+background-image: url("https://images.unsplash.com/photo-1555949963-aa79dcee981c");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+
+padding:40px;
+}
+
+.container{
+background:white;
+max-width:1000px;
+margin:auto;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+.accuracy-box{
+background:#28a745;
+color:white;
+padding:10px;
+text-align:center;
+font-size:18px;
+border-radius:6px;
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+.algo-box{
+background:#007bff;
+color:white;
+padding:10px;
+text-align:center;
+font-size:18px;
+border-radius:6px;
+margin-bottom:20px;
+}
+
+th{
+background:#667eea;
+color:white;
+padding:12px;
+}
+
+td{
+padding:10px;
+border-bottom:1px solid #ddd;
+}
+
+tr:nth-child(even){
+background:#f5f5f5;
+}
+
+tr:hover{
+background:#eef1ff;
+}
+
+.content{
+max-width:400px;
+word-wrap:break-word;
+font-size:13px;
+color:#444;
+}
+
+.graph{
+text-align:center;
+margin-top:40px;
+}
+
+.back-btn{
+margin-top:30px;
+display:block;
+width:180px;
+padding:10px;
+background:#667eea;
+color:white;
+border:none;
+border-radius:6px;
+margin-left:auto;
+margin-right:auto;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Processing Result for   Selected Algorithm: {{ algorithm|upper }} </h2>
+
+
+
+{% if data %}
+
+<table>
+
+<tr>
+<th>Document</th>
+<th>Content</th>
+<th>Cluster / Prediction</th>
+</tr>
+
+{% for file,content,label in data %}
+
+<tr>
+
+<td>{{ file }}</td>
+
+<td class="content">
+{{ content }}
+</td>
+
+<td>{{ label }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<p style="text-align:center;color:red;">No results found.</p>
+
+{% endif %}
+
+{% if accuracy %}
+
+<div class="accuracy-box">
+Classification Accuracy : {{ accuracy|floatformat:2 }}
+</div>
+
+{% endif %}
+
+<div class="graph">
+
+<h3>Graph Output</h3>
+
+{% if graph %}
+
+<img src="{{ graph }}" width="500">
+
+{% else %}
+
+<p>Graph not generated</p>
+
+{% endif %}
+
+</div>
+
+<form action="/">
+<button class="back-btn">Upload New Dataset</button>
+</form>
+
+</div>
+
+</body>
+</html>
